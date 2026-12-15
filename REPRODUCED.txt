@@ -1,0 +1,29 @@
+python prepare.py ../raw rebuilt
+[2022, 43030, 42871, 38476, 14699, 14307, 14307, 3922]
+[2023, 42460, 42312, 38081, 14059, 13749, 13749, 3692]
+[2024, 41322, 41173, 37113, 13158, 12927, 12927, 3422]
+All six DOL archives and IRS workbook regenerated a byte-identical financial extract.
+python run.py --data rebuilt
+Annual exposed: [311, 366]
+Paired: 166 sign matches: 165 scenarios: 136
+Face: 2964506732 3082353507 annual floor reductions: 2091718923 3170068784
+Joint: 3822484226 sum of separate comparisons: 4596516995
+python check.py
+PASS | 40,983 financial rows | 166 pairs | 165 sign matches | 136 paths | 5,000 synthetic cases
+Separate 4596516995 joint 3822484226 overlap 774032769
+python exhibits.py
+23f2216b5e6753dda557dd4d69780f5edad045b56ccd008140f8b23b10d84fc4 results/annual.csv
+8ddb8986a724e1110511b09c83531c7d841c72bdcec55c12b94ee268b4aa0054 results/annual_flow.csv
+ebcfc48d9f0c8c1e050cd7952787263e6beae58b0b1c25e08fe55b04de548127 results/annual_totals.csv
+fdd2a3a23d00e3ff4ba1155226c7f322fa3cdc98adb0932cc7a58084878b2962 results/decomposition.csv
+491a922ce2e31ac3f2aa97a8eaf35bfa838ab7126205deadfa578f470a20da4c results/diagnostics.csv
+861c460d5af6a6209b0baa1459748ea152ada6c7aaa424eb417f11f9f09cad33 results/groups.csv
+4828a07e2c40ee1eec8c7862e3bf5e93f5f1b9fd3ce8106494ea3ffa21008075 results/nonusers.csv
+f405950613ad4b0d8c6b080e2b8b0abc32531c1331fa6ecf400d95844e0305b5 results/omissions.csv
+b766051508def15f4d70125d2f1dfee9f8e134813baa347da88f20051e3f9d4a results/paired.csv
+337416e261570c37b577a8e0c6dea2842f6bc8df072801fa9f8feb0bf6ae07ab results/paired_flow.csv
+5db4e98f3dd5114e39a20115405b71d6ccc730f592a95b69a36c9667f641afb4 results/paths.csv
+e9711198f5b007be00816f2c740bace03d68d3081e3f9f30a5df834da283045c results/scenarios.csv
+06556936186b46cfa6c2c221ab853ddcbe8c8aa3bce231054c13be01d074545d results/stress.csv
+36f1743bf0f2d934470a22509b4ad175aed2e79bfec05e14a707b3b52ef501d0 exhibits.tex
+PASS | isolated raw-to-exhibit reproduction | Python 3.12.14

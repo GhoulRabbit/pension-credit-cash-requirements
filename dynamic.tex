@@ -1,0 +1,83 @@
+\section{Why two annual comparisons overlap}
+
+A sponsor choosing a two-year policy changes the state inherited by the second election. Suppose that the ledger starts empty, both years satisfy \eqref{window}, both elections are eligible and \(C=0\). The first election \(x_1\) is at most \(N_1+s\) and produces nonnegative relief \(R_1=x_1-s\). Assume the sponsor funds to the first floor. Skipping that election adds \(R_1\) to cash contributed and preserves \(x_1\) credits. Let \(g_A,g_B\) be the respective gross accumulation factors to the second valuation. Treat the two targets, normal costs, other asset changes and dollar reductions of credits as fixed, and assume no new credits. The additional balance is available for use and the prior-year eligibility test is unchanged.
+
+The second gap without the first election is \(D_2+z\), where
+\[
+ z=g_Bx_1-g_AR_1.
+\]
+With equal factors \(g\), this simplifies to \(gs\). The preserved credits outweigh the extra cash by the first installment, carried forward. The assumption about \(g_A\) describes the effect on actuarial assets of the incremental contribution. Smoothing and payment dates can make it differ from the return credited to the balance.
+
+Let \(H_{ij}\) denote the year-2 floor when the first election is off or on according to \(i\), and a second credit budget of \(x_2>0\) is unavailable or available according to \(j\). Apply that budget up to the current requirement. It is covered by the remaining balance under either first-year choice. Define
+\[
+ J=(H_{10}-H_{11})-(H_{00}-H_{01}).
+\]
+Positive \(J\) means the second credit budget is more valuable after the first is used.
+
+\begin{proposition}[Complementarity and double counting]\label{joint}
+Suppose \(D_2+z>0\), \(g_A,g_B\ge0\), and the standard full-year conditions hold. Set \(h=(z-ws)/a_2\). Then
+\[
+ s+\min(0,h)\le J\le s+\max(0,h).
+\]
+In particular, if \(g_A=g_B=g\ge w\), then
+\[
+ s\le J\le \frac{b_2+g}{a_2}s.
+\]
+The sum of the two separate annual reductions exceeds the joint reduction relative to no use in either year by \(s\). At discount factor \(v\) from year 2 to year 1 the excess is \(vs\).
+\end{proposition}
+
+\begin{proof}
+Without the first election, gross assets remain sufficient and the old ledger is empty. If the second budget is available, use creates the first base. With the first election, the inherited installment is \(s\). Thus
+\begin{align*}
+ H_{00}&=N_2, &
+ H_{01}&=\pos{N_2+(D_2+z)/a_2-x_2},\\
+ H_{10}&=N_2+s, &
+ H_{11}&=\pos{N_2+(D_2+ws)/a_2-x_2}.
+\end{align*}
+The inputs of the two positive parts differ by \(h\). Monotonicity and the unit Lipschitz bound put \(H_{01}-H_{11}\) between \(\min(0,h)\) and \(\max(0,h)\). Both endpoints are possible when the budget respectively covers both requirements or binds below both. Substitution gives the equal-factor case. Finally the two separate comparisons add to \(R_1+v(H_{10}-H_{11})\). The joint comparison is \(R_1+v(H_{00}-H_{11})\). Their difference is \(vs\).
+\end{proof}
+
+The interaction \(J\) and the overlap \(s\) answer different questions. The first compares two marginal values of the second budget. The second measures a mistake in the benchmark for the second year. The overlap requires only that the second no-use floor without the first election equal \(N_2\). If \(D_2+z\le0\), excess assets reduce that floor to \(\pos{N_2+D_2+z}\), and using credits in that state creates no new base.
+
+\subsection{A four-policy calculation}
+
+For this comparison I keep 136 plans. They have no carryover in either year, a reported first-year payment equal to the cash floor and line 19c, no excess first election, nonnegative first relief and a positive first charge. The second ledger confirms the first prefunding use on line 8, has no addition on line 11d, reconciles exactly after interest and reductions, and reports a return on line 10. I use one plus this return as \(g_B\). The equal-return scenario also takes \(g_A=g_B\). These are conditional policy calculations. The data identify neither the counterfactual investment return nor the voluntary funding response.
+
+The separate annual reductions total \(\$4{,}596{,}516{,}995\). The joint reduction is \(\$3{,}822{,}484{,}226\). Their difference of \(\$774{,}032{,}769\) equals the sum of reported first charges and amounts to 20.2\% of the joint reduction. Discounting the second comparison at an illustrative 5\% gives \$4,464.07 million and \$3,726.89 million. These figures use reported floors in the observed path. I anchor \(s\) to the first reported installment and independently price the second-year charge in all four modeled paths. The sum of absolute deviations of the modeled second charge from the reported charge is \$0.122 million. The positive-part operator bounds the corresponding error in \(J\) by this amount.
+
+\noindent\textbf{Table 4. Second-year benefits and two-year relief}\par
+\begin{center}\tbl
+\begin{tabular}{rrrrrrr}\toprule
+Spread & Still exposed & $J>0$ & First off & First on & $J$ & Joint\\\midrule
+\Spreads
+\bottomrule
+\end{tabular}
+\end{center}
+
+The spread is \(100(g_A-g_B)\) in percentage points. The next two columns count plans remaining in the exposed region after skipping the first election and plans with positive interaction. The remaining columns are millions of dollars. First off and First on show the modeled second-year reductions. Joint compares neither election with both, using the observed floor for the latter.
+
+Under equal returns the bounds on aggregate \(J\) are \$774.03 million and \$815.88 million. The calculation yields \$815.73 million. In this scenario the first election makes the second budget more valuable in every plan. At a 20-point positive spread two plans leave the exposed region and one loses positive complementarity. Large spreads here test the boundary of the argument. They are not estimates of differences in realized investment returns.
+
+\section{How sensitive is the sign reversal?}
+
+\noindent\textbf{Table 5. Alternative panels and reconstruction checks}\par
+\begin{center}\tbl
+\begin{tabular}{lrrrrr}\toprule
+Panel & Plans & Down & Agree & $\Delta_1$ & $\Delta_2$\\\midrule
+\Screens
+\bottomrule
+\end{tabular}
+\end{center}
+
+Down counts 2024 declines in the reported charge. Agree counts matching strict signs from \eqref{forecast}. The last two columns are millions of dollars. The present-value (PV) check allows three dollars in each year. Market coverage requires market assets to reach the actuarial target in both years. Stable size requires that both the target and participant count stay within 25\% of their 2023 values. Error screens use the larger of the two absolute reconstruction errors. The omissions rank sponsor identifiers by total 2024 elections or the sum of absolute changes in charges.
+
+The count result is more stable than the aggregate. Each single-sponsor omission gives an aggregate 2024 change between \(-\$116.41\) million and \(-\$53.29\) million. Yet the ten-dollar error screen leaves a small positive change even as 106 of 155 plans show declines. Absolute dollar tolerances disproportionately remove large plans. I retain all discrepancies in the main estimates.
+
+A more adverse test addresses the nonuse exceptions directly. Suppose that, in up to \(k\) rows, the current charge would also have applied without use. Set those adjustments to zero. The greatest reduction in the estimated premium over face is obtained by replacing the \(k\) most negative adjustments, because each replacement changes the premium by exactly that signed amount. The \$87.72 million premium falls to \$0.51 million with four replacements and becomes \(-\$4.60\) million with five. This is a sensitivity calculation, not an estimate of how often the assumption fails.
+
+\section{Implications}
+
+The most useful input for valuing a credit election is often last year's installment. Once one knows which plans enter the base test only by using prefunding credits, that single number supplies the annual comparison during the period without maturities. After maturities begin, the surviving installments must be recovered from vintage schedules or an equivalent source. A transfer or a short funding year can already break the shortcut.
+
+The two-year result highlights a separate measurement problem. Even perfect estimates of each year's conditional reduction can overstate the effect of one policy applied over both years. In the plans studied here the first election left a large installment. The second election could then reprice that obligation. A funding projection should carry forward the ledger associated with each policy before comparing cash requirements. Firm investment, benefit security and the present value of long-run pension costs require further evidence.
+

@@ -1,0 +1,3 @@
+year,median_ratio,dollar_ratio,negative,over_face,min_threshold,max_threshold,raw_gap_agreement,increased_relief,rate_test_count,rate_errors
+2023,0.639325,0.705588,5,0,0.955519,0.959535,157,151,155,0
+2024,1.041293,1.028457,0,112,0.955519,0.959535,157,151,155,1

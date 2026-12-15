@@ -1,0 +1,182 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,booktabs,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tbl}{\fontsize{10.7bp}{14.4bp}\selectfont\setlength{\tabcolsep}{5pt}}
+\newcommand{\pos}[1]{[#1]_+}
+\hypersetup{pdftitle={How much cash do pension credits release?},pdfauthor={Zirun Nie}}
+\input{exhibits.tex}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries How much cash do pension credits release?\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+16 December 2026 \quad Version 1.0
+\end{center}
+
+\section*{Abstract}
+A US pension sponsor can lower its cash funding requirement by applying a credit. Spending even one dollar of a prefunding balance can also trigger a new amortization calculation on the entire balance. I recover the cash requirement without the election from consecutive public filings and test the calculation against a separate reconstruction using actuarial assets, funding targets and discount rates. For 166 single-employer plans with a clear starting ledger, each dollar elected reduced the aggregate annual cash requirement by 71 cents in 2023 and \$1.03 in 2024. The reconstruction gets the direction of the 2024 adjustment right for 165 plans. The two annual effects overlap. A first election leaves an installment that a second election can reprice. For 136 plans in a common-return scenario, adding the separate reductions overstates the two-year reduction by \$774 million, or 20.2\%. I derive bounds on this interaction and distinguish statutory cash requirements from contributions paid.
+
+\section{A credit that changes the bill}
+
+Consider a pension plan with a funding target of 100, actuarial assets of 105 and 20 in prefunding credits. These credits record earlier funding in excess of the minimum. The sponsor can use them toward a later contribution. Suppose it is eligible to do so, has no older carryover credits and starts the year with no amortization installments. The target normal cost, which includes the cost of the year's new benefits, is 5.
+
+If the sponsor leaves the credits alone, 105 covers 100 and no new installment is due. The cash requirement is 5. If it spends 4, the asset test deducts all 20. The plan now amortizes a shortfall of 15. With zero interest and fifteen payments, the first installment is 1. The cash requirement becomes \(5+1-4=2\). The four credits have bought three units of relief.
+
+Next year let the target be 97.5, assets 107 and the remaining balance 16. Keep normal cost at 5. If the sponsor leaves the credits alone this time, the old installment of 1 continues. If it spends another 4, the calculation compares the new shortfall of 6.5 with fourteen outstanding installments of 1. The difference of \(-7.5\) generates a \(-0.5\) installment. The second election cuts the bill from 6 to 1.5. Four credits now buy 4.5.
+
+The annual comparisons sum to 7.5. A treasurer asking how much funding would have been required if the plan had used no credits in either year faces a different calculation. Paying three extra units in the first year and keeping four credits gives second-year assets of 110 and a balance of 20 under a zero return. With no first election there is no inherited installment. Two bills of 5 replace bills of 2 and 1.5. The difference is 6.5. The extra unit in the sum of annual comparisons is exactly the installment the second comparison takes as given.
+
+This paper measures both effects. The institutional mechanism is explicit in Treasury regulations, including examples where the amount of required funding changes the feasibility of a proposed election \cite{regA,regF}. The empirical obstacle is that a filing gives the requirement under the election actually made. Even the total before deducting credits incorporates the recalculation. I exploit the statutory restart of amortization schedules to recover the missing annual comparison without estimating the maturity or discount rate of each inherited installment. A separate method reconstructs the charges in a panel that enters 2023 without an inherited schedule.
+
+Mandatory pension contributions have long provided variation in internal funds in corporate finance. Rauh \cite{rauh} studies investment and mandatory funding. Dambra \cite{dambra} and Kubick, Lockhart and Robinson \cite{kubick} study corporate responses to the 2012 pension relief. Sadler \cite{sadler} examines the incentives created by variable-rate insurance premiums. My question concerns measurement under the subsequent amortization regime. I do not re-estimate these earlier studies or infer how managers spend the cash.
+
+The measurement also matters to public projections. The 2026 review of the Pension Benefit Guaranty Corporation's Pension Insurance Modeling System discusses how to model the use of available credits and how to compare minimum and actual contributions \cite{athena}. A projection that changes the election needs to update both the current charge and the inherited schedule. The estimates below quantify the effect of freezing one of those objects. They do not audit the implementation of that model.
+
+\section{Recovering the requirement without an election}
+
+\subsection{Two uses of the same balance}
+Consider ordinary full calendar years with January 1 valuations, no special funding rules or waiver installments, and no change in the identity or allocation of the plan's amortization schedules. Let \(A\) be actuarial assets, \(T>0\) the funding target, \(N\) target normal cost, \(C\) the funding standard carryover balance and \(B\) the prefunding balance. All are valuation-date dollars. Take \(A\ge B+C\) and exclude special agreements affecting the subtraction of balances. Write \(u,x\) for the carryover and prefunding amounts elected, \(O=u+x\) for their total and \(z_+=\max(0,z)\). Use of \(x>0\) requires exhausting \(C\) first. Ordinarily the prior-year percentage on Schedule SB line 16 must be at least 80\%. It deducts the prior prefunding balance from assets, leaving the older carryover balance out of this eligibility calculation \cite{regF,sb23,sb24}.
+
+The signed gap for measuring the shortfall is
+\[
+ D=T-A+B+C.
+\]
+If \(D\le0\), the old shortfall schedule clears and excess assets can reduce normal cost. For \(D>0\), the test for creating a new base is
+\begin{equation}
+ A-B\,\mathbf{1}\{x>0\}<T. \label{trigger}
+\end{equation}
+The carryover balance matters for the size of the shortfall but drops out of this test. We call a plan \emph{exposed} if \(x>0\) and
+\begin{equation}
+ A\ge T>A-B. \label{window}
+\end{equation}
+Only here does turning off all credit use change the test. Under either decision \(D>0\) in this region. Forgoing an election prevents a new base while preserving the old schedule. These are separate operations under subsections 430(c) and (f) of the Internal Revenue Code \cite{code,regA,regF}.
+
+\subsection{The cohort of unexpired installments}
+Write \(S_t\) for the reported annual shortfall charge, the nonnegative part of the sum of signed installments due. A new base is the current shortfall less the present value of the remaining old installments, including the one due today. The new base may be negative. Its level annual installment is fixed at creation. The present value of the old schedule is recomputed at current rates \cite{regA,ratesreg}.
+
+Section 430(c)(8) resets earlier shortfall bases to zero and prescribes fifteen annual payments beginning in 2022, with elections to start in 2019, 2020 or 2021 \cite{code,notice}. By 2023 every ordinary plan has entered the new regime. No post-restart installment could have matured between our adjacent years. The 2023 and 2024 calculations therefore avoid having to recover the prior distribution of vintages.
+
+\begin{proposition}[Annual cash requirement]\label{annual}
+Suppose the prior year is already in the new regime, the prior schedule has no installments expiring on entry to the current year and the same full-year schedule carries forward whenever \(D_t>0\). Let \(M_t\) be the filed requirement before deducting the elected credits and \(H_t=(M_t-O_t)_+\) the resulting cash floor. Define
+\[
+ \Delta_t=\mathbf{1}\{\text{exposed at }t\}(S_t-S_{t-1}),\qquad
+ E_t=\min(O_t,M_t).
+\]
+Holding the beginning balances, valuation inputs and prior schedule fixed, the no-election floor is \(M_t-\Delta_t\). Its excess over the actual floor is
+\begin{equation}
+ R_t=E_t-\Delta_t. \label{relief}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Outside \eqref{window}, or if \(x_t=0\), changing the decision to zero leaves the base test and gap unchanged. All allowances for excess assets are unchanged as well. In the exposed region, \(M_t=N_t+S_t\). Without the election, no new base is created and the positive shortfall keeps the old bases alive. The same signed installments due last year are due again. Taking the nonnegative part gives \(S_{t-1}\), including when the prior sum was censored at zero. This yields \(N_t+S_{t-1}\). Finally \(M_t-H_t=E_t\).
+\end{proof}
+
+The distinction between \(E_t\) and \(O_t\) matters. Schedule SB line 35 can include excess elections that were never revoked \cite{sb24}. Even when \(O_t\le M_t\), a small election can raise required cash if it triggers a sufficiently large charge. Conversely a negative new base can release more than the face amount. A positive answer measures a reduction in the legal floor. A sponsor may still pay above that floor.
+
+\subsection{An independent check on the sign}
+
+Let years 1 and 2 denote 2023 and 2024. For payments due \(j\) years after valuation write \(v_t(j)\) for the date-\(t\) discount factor, with \(v_t(0)=1\). Set
+\[
+ a_t=\sum_{j=0}^{14}v_t(j),\qquad
+ b_2=\sum_{j=0}^{13}v_2(j),\qquad w=a_2-b_2=v_2(14).
+\]
+In a plan that cleared its schedule in 2022 and is exposed in both years, the two charges can be reconstructed without either year's reported charge. The first is \(s=D_1/a_1\). In year 2 the remaining present value is \(b_2s\), so
+\begin{equation}
+ \widehat S_2=s+\frac{D_2-b_2s}{a_2}
+             =\frac{D_2+ws}{a_2}>0,\qquad
+ \widehat\Delta_2<0\ \Longleftrightarrow\
+ \frac{D_2}{D_1}<\frac{b_2}{a_1}. \label{forecast}
+\end{equation}
+A decline in the gap need not suffice. The first payment has already fallen out of the old schedule. The right side prices the remaining fourteen payments at the new rates relative to fifteen at the old rates.
+
+\section{Filings and sample construction}
+
+I use the Department of Labor's Latest Schedule SB and Schedule H files for form years 2022 through 2024 \cite{dol,guide}. These are mutable administrative files. The replication archive freezes the financial extract, the source addresses and checksums. I retain single-employer filings for the same calendar year as the form, with January 1 valuations, a positive target and a unique valid sponsor identifier and plan number. I join schedules within a filing using the acknowledgment identifier. The sponsor identifier and plan number link adjacent years. A sponsor identifier can cover multiple plans, and a controlled group can use multiple identifiers.
+
+The files contain 43,030, 42,460 and 41,322 Schedule SB records. The initial filters leave 14,307, 13,749 and 12,927. Of 10,505 plans present in all three years, 9,924 satisfy the ordinary-plan and charge screens. I remove reported at-risk or alternative-rule cases, waivers, missing annual charges and negative balances or net assets. Requiring line 7 balances to agree with the preceding line 13 and the early-start indicator to stay fixed leaves 9,364 plans. Reconciliation of the two current funding accounts leaves 9,042.
+
+For each current account, the sum of lines 31a and 32a less excess assets on 31b must equal line 34. The two credit columns must sum to line 35 and obey the balance caps and priority rule. The 80\% eligibility test applies to positive use. Line 36 must equal the nonnegative remainder. A blank line 36 is admissible only at a computed zero. Blank component balances and unmarked exceptional conditions are coded as zero when checking the accounts. I require explicit zeros for both line 32a fields and reported balances in the 2022 reset test.
+
+Of the 9,042 plans, 1,026 spend prefunding credits twice and 391 meet \eqref{window} twice. Of these, 283 have \(A\ge T+B+C\) and an empty shortfall ledger in 2022. Requiring three Schedule H records leaves 203. Requiring an explicit negative response to the termination-resolution question on line 5a in every year leaves 188. Removing any reported inflow or outflow from plan transfers on either line 2l leaves \textbf{166 plans with 156 sponsor identifiers}. These plans report 1.086 million participants and \$111.25 billion of targets in 2024. Counts are plan participations.
+
+The Schedule H screens address two concrete failures. A termination during a calendar year can prorate installments for funding purposes even though the filing covers a calendar year \cite{regA}. A transfer can change which installments follow a filing identifier. In the three-H sample the six largest two-year reconstruction errors all occur in plans with a reported termination resolution or transfer. I chose these diagnostics after inspecting discrepancies. A resolution need not coincide with an effective termination, and unrecorded changes can remain. The broader sample and reconstruction errors are reported below.
+
+For segment-rate plans I use line 21 rates with the first rate at durations zero through four and the second at five through fourteen. For full-curve elections I use December spot rates from the IRS corporate bond yield curve for the following January \cite{ratesreg,curves,segments}. The first two segment rates in the main panel are 4.75\% and 5.00\% in 2023. In 2024 the second rate is generally 4.87\% or 4.96\%, depending on the applicable month. One filing reports 4.95\% where the IRS table gives 4.96\%. I keep the filed input and report the fit without correcting it.
+
+\section{The annual value of a dollar elected}
+
+\noindent\textbf{Table 1. Annual cash requirements in the same 166 plans}\par
+\begin{center}\tbl
+\begin{tabular}{lrrr}\toprule
+Millions of dollars & 2023 & 2024 & Change\\\midrule
+\Matched
+\bottomrule
+\end{tabular}
+\end{center}
+
+Elections rose by \$117.85 million. Annual relief rose by \$1,078.35 million. The change in the amortization adjustment accounts for 89.4\% of this difference. Per dollar elected, aggregate relief went from \$0.706 to \$1.028. The median plan went from \$0.639 to \$1.041. Relief rose in 151 plans.
+
+Five plans incurred higher cash floors with credits in 2023. Each spent less than the additional charge it triggered. Among the 166 plans, 116 had lower charges in 2024 and 112 obtained more relief than the full face of the election. The four-plan difference reflects excess elections. The 116 charge declines total \$167.71 million. The other 50 plans contribute \$75.87 million of increases.
+
+\subsection{Can the filings reproduce the change?}
+
+The threshold \(b_2/a_1\) ranges from 0.9555 to 0.9595. Simply comparing the two gaps gets 157 directions right. Applying \eqref{forecast} gets 165, predicting 117 declines. The median across plans of the larger absolute charge error in the two years is \$0.40. For 160 plans both errors are below \$100. Total predicted change is \(-\$92.11\) million, compared with \(-\$91.84\) million reported. Summing absolute plan-level errors in the change gives \$0.31 million.
+
+The single direction error is informative. A 2023 filing reports a gap of \$1,779,716 under the formula, a zero outstanding shortfall balance and a zero charge. Its next charge is \$103,663. The reconstruction predicts an initial \$162,988 and a decline. The schedules used here leave this discrepancy unresolved. Requiring the reported outstanding present value to match the gap within three dollars in both years leaves 164 plans, all with the correct direction. This extra check uses the outcome ledger and is kept separate from sample selection.
+
+\noindent\textbf{Table 2. Components of the reconstructed 2024 charge change}\par
+\begin{center}\tbl
+\begin{tabular}{lr}\toprule
+Component & Millions of dollars\\\midrule
+\Parts
+\midrule Total & $-92.11$\\\bottomrule
+\end{tabular}
+\end{center}
+
+To see where the declines come from, multiply the predicted change by \(a_2\). Write \(U\) for applied prior credits carried to line 8, \(I\) for interest on the remainder, \(F\) for new credits and \(L\) for reductions. The credit ledger gives
+\begin{align*}
+ a_2\widehat\Delta_2
+ &= (T_2-T_1)-(A_2-A_1)-U+I+F-L\\
+ &\quad +(1-b_2/a_1)D_1.
+\end{align*}
+Table 2 divides each term by its own plan's annuity factor before aggregating. Spending credits in the first year reduced the stock entering the next test. Investment returns offset much of that decline. These terms are accounting contributions. Changing a payment can affect both sides of the balance sheet, as the two-year comparison below illustrates.
+
+\subsection{Annual panels and diagnostic failures}
+
+\noindent\textbf{Table 3. Adjacent-year panels, millions of dollars}\par
+\begin{center}\tbl
+\begin{tabular}{llrrrrr}\toprule
+Year & Group & Plans & Elected & Excess & $\Delta$ & Relief\\\midrule
+\Annual
+\bottomrule
+\end{tabular}
+\end{center}
+
+Table 3 drops the empty-ledger and repeat-use conditions. Each year uses only its own and the preceding year's records, with the same account, continuity and Schedule H checks. Among 12,207 and 11,583 linked plan pairs, 2,602 and 2,549 respectively pass those checks. The table includes the positive users. The exposed group accounts for the adjustment in Proposition~\ref{annual}. In 2023 it includes eight plans with negative annual relief. In 2024 it includes 211 charge declines. The annual results extend the pattern to a broader set of filings under the same no-expiration assumption.
+
+There is an observable check on the no-election rule. Among otherwise eligible observations in \eqref{window} with an explicit zero in the prefunding-use column, the inherited charge should remain unchanged. The two charges differ by more than a dollar in 12 of 82 cases in 2023 and 6 of 50 in 2024. In 17 of these 18 exceptions the outstanding value is within three dollars of the full current gap, as if the base had been recomputed. The extract does not resolve election history, reporting differences or exceptional treatment. These cases limit mechanical application to an arbitrary filing. The model estimates a specified no-election calculation, with an unchanged inherited schedule. The test of the use-side charge is much stronger than the evidence on implementation under nonuse.
+
+\subsection{Statutory floors and observed payments}
+
+For 156 plans line 37 is reported and matches line 19c in both years. Holding this discounted payment \(Y\) fixed, compute the reduction in the uncovered amount
+\[
+ \pos{M-\Delta-Y}-\pos{H-Y}.
+\]
+It totals \$1.91 billion in 2023 and \$2.38 billion in 2024. For these plans annual floor relief totals \$1.93 billion and \$2.97 billion. The second gap is larger because a sponsor can pay well above its floor. The calculation holds the reported payment valuation fixed. Actual quarterly timing, interest adjustments and voluntary deposits could change in a different funding policy. Line 37 measures contributions allocated to the current requirement, which can differ from cash paid during the calendar year.
+
+\input{dynamic.tex}
+\input{end.tex}
+\end{document}
+

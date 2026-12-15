@@ -1,0 +1,37 @@
+{
+  "2022.zip": {
+    "bytes": 7414697,
+    "sha256": "9c97aa991586d92b33c425c646e8bb8db1740d297c43bf7a19d6f25bda88de77",
+    "url": "https://askebsa.dol.gov/FOIA%20Files/2022/Latest/F_SCH_SB_2022_Latest.zip"
+  },
+  "2023.zip": {
+    "bytes": 7284359,
+    "sha256": "62700022738be1b4173808b65b88c56782992a927ec616b9376173f2c08663b7",
+    "url": "https://askebsa.dol.gov/FOIA%20Files/2023/Latest/F_SCH_SB_2023_Latest.zip"
+  },
+  "2024.zip": {
+    "bytes": 7025456,
+    "sha256": "389d867ebc70b88f1a3610389ff3aaec4e56fb4e8a94286f1810b67d1d5d72da",
+    "url": "https://askebsa.dol.gov/FOIA%20Files/2024/Latest/F_SCH_SB_2024_Latest.zip"
+  },
+  "H2022.zip": {
+    "bytes": 16608127,
+    "sha256": "033c479d1af0fca490d98b8c2ae1ede58cba192630439237bca52a6cff9d1829",
+    "url": "https://askebsa.dol.gov/FOIA%20Files/2022/Latest/F_SCH_H_2022_Latest.zip"
+  },
+  "H2023.zip": {
+    "bytes": 15286923,
+    "sha256": "cb33ff73ed7f22bd051a8fb735d95f2edeae975b13933c33476215bbcdcd8811",
+    "url": "https://askebsa.dol.gov/FOIA%20Files/2023/Latest/F_SCH_H_2023_Latest.zip"
+  },
+  "H2024.zip": {
+    "bytes": 15201377,
+    "sha256": "60403c33e5ebb17271eadcf955c14f2784859ef9bda90625888eb5520c850c91",
+    "url": "https://askebsa.dol.gov/FOIA%20Files/2024/Latest/F_SCH_H_2024_Latest.zip"
+  },
+  "curve.xlsx": {
+    "bytes": 247848,
+    "sha256": "c70fd0aa3618b000b27d2abb7f6a6206474fb28a34e7d239d2d99dbf065b3684",
+    "url": "https://www.irs.gov/pub/irs-tege/recent-corporate-bond-yield-curve-spot-rates-thru-october-2026.xlsx"
+  }
+}
