@@ -1,31 +1,32 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,booktabs,needspace}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
 \newcommand{\tbl}{\fontsize{10.7bp}{14.4bp}\selectfont\setlength{\tabcolsep}{5pt}}
 \newcommand{\pos}[1]{[#1]_+}
 \hypersetup{pdftitle={How much cash do pension credits release?},pdfauthor={Zirun Nie}}
 \input{exhibits.tex}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\tolerance=1800
+\setlength{\emergencystretch}{4em}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries How much cash do pension credits release?\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-16 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 16 December 2026
 \end{center}
-
-\section*{Abstract}
+\noindent\textbf{Abstract.}
 A US pension sponsor can lower its cash funding requirement by applying a credit. Spending even one dollar of a prefunding balance can also trigger a new amortization calculation on the entire balance. I recover the cash requirement without the election from consecutive public filings and test the calculation against a separate reconstruction using actuarial assets, funding targets and discount rates. For 166 single-employer plans with a clear starting ledger, each dollar elected reduced the aggregate annual cash requirement by 71 cents in 2023 and \$1.03 in 2024. The reconstruction gets the direction of the 2024 adjustment right for 165 plans. The two annual effects overlap. A first election leaves an installment that a second election can reprice. For 136 plans in a common-return scenario, adding the separate reductions overstates the two-year reduction by \$774 million, or 20.2\%. I derive bounds on this interaction and distinguish statutory cash requirements from contributions paid.
 
 \section{A credit that changes the bill}
@@ -179,4 +180,3 @@ It totals \$1.91 billion in 2023 and \$2.38 billion in 2024. For these plans ann
 \input{dynamic.tex}
 \input{end.tex}
 \end{document}
-
