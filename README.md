@@ -8,7 +8,7 @@ An employer using a US defined-benefit pension funding credit can trigger a shor
 
 For 166 plans, the annual reduction per dollar elected is 0.706 in 2023 and 1.028 in 2024. The direction of the second charge change is reproduced in 165 plans from the funding gaps and discount factors. In a 136-plan accounting scenario, the two conditional reductions sum to $4,596,516,995 and the joint reduction is $3,822,484,226. The difference of $774,032,769 is the inherited charge. These are conditional statutory cash floors. The underlying contributions and any response by a sponsor are separate quantities.
 
-## Reproduce the analysis offline
+## Offline replication
 
 Run from this directory with CPython 3.12.14, the version tested. All analysis code uses the standard library. Keep assertions enabled. Select a new output directory if preserving published artifacts.
 
@@ -30,7 +30,7 @@ The paper builds with XeLaTeX, Times New Roman and TeX Gyre Termes Math. Run XeL
 
 The bundled ledger contains selected publicly disclosed financial columns and acknowledgment identifiers. It omits contact information and uses truncated hashes of the reported EIN and EIN–plan-number pair for linkage. A public filing can still be located by acknowledgment identifier. Blank source cells are preserved. For the analytic sample, blank credit components enter as zero when their totals reconcile. The core requires explicit 2022 shortfall zeros and explicit negative Schedule H termination responses. Units for amounts are valuation-date dollars. Rates in the extract are percentages and integer percentages in paired.csv are basis points.
 
-## Rebuild from original files
+## Reconstruction from the source files
 
 ```sh
 python -B prepare.py raw clean/data --download
@@ -52,8 +52,10 @@ Without --download the first command reads a local source cache. If the agency r
 
 ## Citation
 
-Zirun Nie (2026). *How much cash do pension credits release?* Working paper, version 1.0, December 16. The acknowledgment describes Astra's contribution to the research and replication materials.
+Zirun Nie (2026). *How much cash do pension credits release?* Working paper, version 1.0, December 16. The acknowledgment describes the work of Astra, an AI assistant from OpenAI, on the research and replication materials.
 
-## 美国企业养老金计划动用一美元预缴余额，最低现金缴款要求会减少多少？
+## 企业养老金预缴余额与最低现金缴款
+
+美国企业养老金计划动用一美元预缴余额，最低现金缴款要求会减少多少？
 
 在 166 个起始账目可核的计划里，每美元抵免对应的最低现金缴款减幅在 2023 年为 0.706 美元，2024 年为 1.028 美元。在另取的 136 个计划、现金与抵免按相同收益率滚存的情景下，把每年的单独减幅相加会多算约 7.74 亿美元。结果随大额计划及假设变化，衡量的是缴款要求，实际缴付金额另计。
